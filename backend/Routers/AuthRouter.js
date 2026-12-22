@@ -1,10 +1,13 @@
-const router = require("express").Router();
-router.post('/login',(req,res)=>{
-    res.send('login Success');
-});
 
-router.post('/SignUp',(req,res)=>{
-    res.send('SignUp Success');
-});
+const router = require("express").Router();
+
+// Import controller
+const { signup } = require("../Controllers/AuthController");
+
+// Import validation middleware
+const { signupValidation } = require("../Middlewares/Validation");
+
+router.post('/login', loginValidation, login);
+router.post('/SignUp', signupValidation, signup);
 
 module.exports = router;
