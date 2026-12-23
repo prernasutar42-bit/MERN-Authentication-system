@@ -18,7 +18,6 @@ const signupValidation = (req, res, next) => {
 
 const loginValidation = (req, res, next) => {
     const schema = Joi.object({
-        name: Joi.string().max(100).required(),
         email: Joi.string().email().required(),
         password: Joi.string().min(6).required()
     });
