@@ -10,8 +10,8 @@ function App() {
   return (
     <div className="App">
       <Routes>
-        <Route path='/' element ={<Navigate to ="/login"/>} />
         
+        <Route path='/' element ={<Navigate to ="/login"/>} />
         <Route path='/login' element ={<Login/>} />
         <Route path='/signUp' element ={<SignUp/>} />
         <Route path='/home' element ={<Home/>} />

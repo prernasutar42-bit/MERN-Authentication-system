@@ -57,7 +57,7 @@ const handleSignUp = async (e)=>{
 
   return (
     <div className = 'container'>
-        <h1>Login</h1>
+        <h1>SignUp</h1>
         <form onSubmit={handleSignUp}> 
             <div>
                 <label htmlFor="name">Name</label>
