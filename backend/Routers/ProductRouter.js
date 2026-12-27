@@ -2,7 +2,7 @@ const ensureAuthenticated = require('../Middlewares/Auth');
 const router = require("express").Router();
 
 router.get('/', ensureAuthenticated, (req, res) => {
-    res.send(200).json([
+    res.status(200).json([
         {
              name: "mobile",
             price: 1000, 

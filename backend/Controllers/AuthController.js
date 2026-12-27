@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const UserModel = require('../Models/user');
+const userModel = require('../Models/user');
 
 
 const signup = async (req,res)=>{
@@ -68,6 +69,30 @@ const login = async (req,res)=>{
     });
 }
 }
+
+const sendVerifyOtp = async (req , res)=>{
+    try{
+        const {userId} = req.body;
+        const user = await userModel.findById(userId);
+        if(user.isAccountVerified){
+            return res.json({success: false, message : "Account Already verified"})
+        }
+
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    user.verifyOtp = otp;
+    user.verifyOtpExpireAt = Date.now() + 24 * 60 * 60 * 1000;
+    await user.save();
+
+    }catch(err){
+    console.error("verification  Error:", err);
+
+    return res.status(500).json({
+        message: "Internal Server Error",
+        success: false
+    });
+    }
+}
+
 
 module.exports ={
     signup,
