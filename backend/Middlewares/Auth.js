@@ -1,4 +1,4 @@
-const jwt = require("jsonwebtoken");
+import jwt from "jsonwebtoken";
 const ensureAuthenticated =(req,res , next) =>{
 const auth = req.headers['authorization'];
     if(!auth){
@@ -18,4 +18,4 @@ const auth = req.headers['authorization'];
     }
 }
 
-module.exports = ensureAuthenticated;
+export default ensureAuthenticated;

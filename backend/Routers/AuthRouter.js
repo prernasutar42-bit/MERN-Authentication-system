@@ -1,16 +1,15 @@
 
-const router = require("express").Router();
+import express from 'express';
 
 // Import controller
-const { signup } = require("../Controllers/AuthController");
-const { login } = require("../Controllers/AuthController");
+import { signup, login } from '../Controllers/AuthController.js';
 
 // Import validation middleware
-const { signupValidation } = require("../Middlewares/Validation");
-const { loginValidation } = require("../Middlewares/Validation");
+import { signupValidation, loginValidation } from '../Middlewares/Validation.js';
 
+const router = express.Router();
 
 router.post('/login', loginValidation, login);
 router.post('/SignUp', signupValidation, signup);
 
-module.exports = router;
+export default router;

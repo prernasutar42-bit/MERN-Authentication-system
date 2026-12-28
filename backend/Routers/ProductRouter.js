@@ -1,5 +1,6 @@
-const ensureAuthenticated = require('../Middlewares/Auth');
-const router = require("express").Router();
+import express from 'express';
+import ensureAuthenticated from '../Middlewares/Auth.js';
+const router = express.Router();
 
 router.get('/', ensureAuthenticated, (req, res) => {
     res.status(200).json([
@@ -15,4 +16,4 @@ router.get('/', ensureAuthenticated, (req, res) => {
 
 });
 
-module.exports = router;
+export default router;

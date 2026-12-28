@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 const Schema = mongoose.Schema;
 
 const userSchema = new Schema({
@@ -16,7 +16,7 @@ const userSchema = new Schema({
         required : true,
     },
     verifyOtp:{
-        type:string,
+        type: String,
         default :''
     },
     verifyOtpExpireAt:{
@@ -28,7 +28,7 @@ const userSchema = new Schema({
         default: false
     },
     resetotp:{
-        type:string,
+        type:String,
         default: ''
     },
     resetOtpExpireAt:{
@@ -38,4 +38,4 @@ const userSchema = new Schema({
 });
 
 const userModel = mongoose.model('users', userSchema);
-module.exports = userModel;
+export default userModel;

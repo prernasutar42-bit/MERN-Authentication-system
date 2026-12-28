@@ -1,10 +1,10 @@
-const bcrypt = require('bcrypt');
-const jwt = require('jsonwebtoken');
-const UserModel = require('../Models/user');
-const userModel = require('../Models/user');
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
+import UserModel  from '../Models/user.js';
+import transporter from '../config/nodemailer.js';
 
 
-const signup = async (req,res)=>{
+export const signup = async (req,res)=>{
 
     try{
         const {name,email,password} = req.body;
@@ -17,6 +17,17 @@ const signup = async (req,res)=>{
         const userModel = new UserModel({name , email , password});
         userModel.password = await bcrypt.hash(password,10);
         await userModel.save();
+
+        const mailOptions = {
+            from: process.env.SENDER_EMAIL,
+            to: email,
+            subject: 'Welcome To Authentication system',
+            text: `Welcome ${name} to Auhentication System. Your account has been created with your email id : ${email}`
+
+        }
+        await transporter.sendMail(mailOptions);
+
+
         res.status(201)
         .json({message: `User signed up successfully`,success: true});
 
@@ -30,7 +41,7 @@ const signup = async (req,res)=>{
 }
 }
 
-const login = async (req,res)=>{
+ export const login = async (req,res)=>{
 
     try{
         const {email,password} = req.body;
@@ -70,7 +81,9 @@ const login = async (req,res)=>{
 }
 }
 
-const sendVerifyOtp = async (req , res)=>{
+
+
+export const sendVerifyOtp = async (req , res)=>{
     try{
         const {userId} = req.body;
         const user = await userModel.findById(userId);
@@ -92,9 +105,3 @@ const sendVerifyOtp = async (req , res)=>{
     });
     }
 }
-
-
-module.exports ={
-    signup,
-    login
-};
