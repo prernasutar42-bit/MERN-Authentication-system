@@ -1,20 +1,19 @@
 import 'dotenv/config';
 import nodemailer from 'nodemailer';
 
-const {SMTP_USER , SMTP_PASS} = process.env;
-
-
-
 const transporter = nodemailer.createTransport({
-    host: 'smtp-relay.brevo.com',
-    port: 587,
-    secure:false,
-    requireTLS:true,
-    auth:{
-        user:SMTP_USER,
-        pass:SMTP_PASS,
-
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
     },
 });
+
+
+transporter.verify()
+    .then(() => console.log("SMTP ready"))
+    .catch(err => console.error("SMTP error:", err.message));
 
 export default transporter;
